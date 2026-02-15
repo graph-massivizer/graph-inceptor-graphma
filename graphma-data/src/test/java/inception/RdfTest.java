@@ -216,5 +216,67 @@ public class RdfTest {
 
         Assertions.assertEquals(0, count.get());
     }
+
+    @Test
+    public void test_dbnary_ontolex_dataset() throws IOException {
+        // Test with the real DBnary OntoLex 5k dataset
+        Path rdfFile = Path.of("../demoDataRepo/rdf/en_dbnary_ontolex_5k.nt");
+
+        // Skip test if file doesn't exist (e.g., in CI environments)
+        if (!Files.exists(rdfFile)) {
+            System.out.println("Skipping test_dbnary_ontolex_dataset: file not found at " + rdfFile.toAbsolutePath());
+            return;
+        }
+
+        AtomicInteger tripleCount = new AtomicInteger(0);
+        List<String> predicates = new ArrayList<>();
+
+        Rdf.traverse(rdfFile).forNext(triple -> {
+            tripleCount.incrementAndGet();
+            if (!predicates.contains(triple.predicate())) {
+                predicates.add(triple.predicate());
+            }
+        });
+
+        System.out.println("DBnary OntoLex 5k dataset:");
+        System.out.println("  Total triples: " + tripleCount.get());
+        System.out.println("  Unique predicates: " + predicates.size());
+        predicates.forEach(p -> System.out.println("    - " + p));
+
+        // The file should have around 5000 triples (5k in the filename)
+        Assertions.assertTrue(tripleCount.get() > 0, "Should have parsed at least some triples");
+        Assertions.assertTrue(predicates.contains("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
+            "Should contain rdf:type predicate");
+    }
+
+    @Test
+    public void test_dbnary_ontolex_performance() throws IOException {
+        // Performance test with the real DBnary OntoLex 5k dataset
+        Path rdfFile = Path.of("../demoDataRepo/rdf/en_dbnary_ontolex_5k.nt");
+
+        // Skip test if file doesn't exist
+        if (!Files.exists(rdfFile)) {
+            System.out.println("Skipping test_dbnary_ontolex_performance: file not found");
+            return;
+        }
+
+        long startTime = System.currentTimeMillis();
+        AtomicInteger tripleCount = new AtomicInteger(0);
+
+        Rdf.traverse(rdfFile).forNext(triple -> {
+            tripleCount.incrementAndGet();
+        });
+
+        long endTime = System.currentTimeMillis();
+        long duration = endTime - startTime;
+
+        System.out.println("Performance test results:");
+        System.out.println("  Triples processed: " + tripleCount.get());
+        System.out.println("  Time taken: " + duration + " ms");
+        System.out.println("  Throughput: " + (tripleCount.get() * 1000.0 / duration) + " triples/sec");
+
+        // Should be able to process 5k triples in well under 1 second
+        Assertions.assertTrue(duration < 5000, "Should process the file in under 5 seconds");
+    }
 }
 
