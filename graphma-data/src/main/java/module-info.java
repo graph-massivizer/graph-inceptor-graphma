@@ -24,4 +24,6 @@ module graphma.data {
     exports formats;
 
     exports data;
+
+    exports inception;
 }
