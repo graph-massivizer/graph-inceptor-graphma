@@ -1,0 +1,113 @@
+@startuml graphma-operators
+
+!define RECTANGLE_STYLE rectangle
+!define PRIMARY_COLOR #3498db
+!define SECONDARY_COLOR #2ecc71
+!define ACCENT_COLOR #e74c3c
+!define NEUTRAL_COLOR #95a5a6
+
+skinparam backgroundColor #fafafa
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam roundCorner 10
+skinparam shadowing false
+
+skinparam rectangle {
+    BorderColor #2c3e50
+    BorderThickness 2
+}
+
+skinparam package {
+    BackgroundColor #ffffff
+    BorderColor #3498db
+    FontColor #2c3e50
+    FontSize 14
+    FontStyle bold
+}
+
+title GraphMa Operator Family
+
+package "GraphMa Pipeline Framework" as GraphMa {
+
+    package "📂 Data Sources\n(graphma-data)" as DataSources #e8f8e8 {
+
+        package "File Formats" as Formats #e3f2fd {
+            rectangle "**Mtx**\nMatrix Market" as Mtx
+            rectangle "**Dot**\nGraphViz" as Dot
+            rectangle "**Gml**\nGraph Modeling" as Gml
+            rectangle "**GraphML**\nXML-based" as GraphML
+        }
+
+        package "Databases" as Databases #e3f2fd {
+            rectangle "**SSDB**\nSuiteSparse" as SSDB
+            rectangle "**FormatsDB**\nMulti-format" as FormatsDB
+        }
+
+        package "RDF Processing" as RDF #e3f2fd {
+            rectangle "**Rdf**\nN-Triples" as Rdf
+            rectangle "**RdfToBinaryConverter**\nCLI Tool" as RdfConv
+        }
+    }
+
+    package "⚙️ Graph Operators\n(graphma-core)" as Core #fff3e0 {
+
+        package "📊 Centralities" as Centralities #fff8e1 {
+            rectangle "**PageRank**" as PageRank
+            rectangle "**Betweenness**" as Betweenness
+            rectangle "**Closeness**" as Closeness
+            rectangle "**Degree**" as Degree
+            rectangle "**Eigenvector**" as Eigenvector
+            rectangle "**Katz**" as Katz
+            rectangle "**Clustering\nCoefficient**" as ClusterCoef
+        }
+
+        package "🔗 Clustering" as Clustering #fff8e1 {
+            rectangle "**Connected\nComponent**" as ConnComp
+            rectangle "**K-Cores**" as KCores
+            rectangle "**Label\nPropagation**" as LabelProp
+        }
+
+        package "📏 Metrics" as Metrics #fff8e1 {
+            rectangle "**Diameter**" as Diameter
+            rectangle "**Radius**" as Radius
+            rectangle "**Graph Center**" as Center
+            rectangle "**Graph Periphery**" as Periphery
+        }
+
+        package "🔄 Transform" as Transform #fff8e1 {
+            rectangle "**MtxToUndirected\nGraph**" as MtxToGraph
+            rectangle "**GraphToSimple\nGraph**" as GraphToSimple
+        }
+
+        package "✂️ Partitioning" as Partitioning #fff8e1 {
+            rectangle "**Bipartite\nPartitioning**" as BipartitePart
+        }
+
+        package "📤 Sinks" as Sinks #fff8e1 {
+            rectangle "**Debug**" as Debug
+        }
+    }
+
+    package "⏱️ Benchmarks\n(graphma-benchmarks)" as Benchmarks #fce4ec {
+        rectangle "**GraphIngestion\nOperator**" as IngestionOp
+        rectangle "**Streaming\nBenchmarks**" as StreamBench
+    }
+}
+
+' Data flow connections
+DataSources -[hidden]down-> Core
+Transform -[hidden]down-> Centralities
+Transform -[hidden]down-> Clustering
+Transform -[hidden]down-> Metrics
+
+' Pipeline flow
+note bottom of GraphMa
+  **Pipeline Data Flow:**
+  Data Source → Transform → Compute (Centralities/Clustering/Metrics) → Sink
+
+  All operators implement Magma's Pipeline.Stage<T, P> interface
+  for seamless composition in streaming pipelines.
+end note
+
+@enduml
+

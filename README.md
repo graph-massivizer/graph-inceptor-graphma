@@ -90,7 +90,64 @@ Magma remains a private repository while we finalise the open-source release. To
 2. After access is granted, publish Magma locally (`./gradlew publishToMavenLocal`) so GraphMa can resolve `magma-core` from `localMavenRepo/magma`.
 3. Keep the Maven repository entry in `settings.gradle.kts` and `graphma-build.java-library-conventions.gradle.kts` aligned with your local path.
 
-## Operator Catalogue
+## GraphMa Operator Family
+
+GraphMa provides a comprehensive set of graph-specific operators organized into logical categories. The complete operator visualization is available in [`doc/graphma-operators.md`](doc/graphma-operators.md).
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        GraphMa Pipeline Operators                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📂 DATA SOURCES (graphma-data)                                             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐                  │
+│  │ File Formats│  │  Databases  │  │   RDF Processing    │                  │
+│  │ ─────────── │  │ ─────────── │  │ ─────────────────── │                  │
+│  │ • Mtx       │  │ • SSDB      │  │ • Rdf (N-Triples)   │                  │
+│  │ • Dot       │  │ • FormatsDB │  │ • RdfToBinaryConv   │                  │
+│  │ • Gml       │  └─────────────┘  └─────────────────────┘                  │
+│  │ • GraphML   │                                                            │
+│  └─────────────┘                                                            │
+│         │                                                                   │
+│         ▼                                                                   │
+│  ⚙️ GRAPH OPERATORS (graphma-core)                                          │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐           │
+│  │ 🔄 Transform     │  │ 📊 Centralities  │  │ 🔗 Clustering    │           │
+│  │ ──────────────── │  │ ──────────────── │  │ ──────────────── │           │
+│  │ • MtxToGraph     │  │ • PageRank       │  │ • ConnectedComp  │           │
+│  │ • GraphToSimple  │  │ • Betweenness    │  │ • K-Cores        │           │
+│  └──────────────────┘  │ • Closeness      │  │ • LabelPropagat  │           │
+│                        │ • Degree         │  └──────────────────┘           │
+│  ┌──────────────────┐  │ • Eigenvector    │  ┌──────────────────┐           │
+│  │ 📏 Metrics       │  │ • Katz           │  │ ✂️ Partitioning   │           │
+│  │ ──────────────── │  │ • ClusterCoef    │  │ ──────────────── │           │
+│  │ • Diameter       │  └──────────────────┘  │ • Bipartite      │           │
+│  │ • Radius         │                        └──────────────────┘           │
+│  │ • GraphCenter    │  ┌──────────────────┐                                 │
+│  │ • GraphPeriphery │  │ 📤 Sinks         │                                 │
+│  └──────────────────┘  │ ──────────────── │                                 │
+│                        │ • Debug          │                                 │
+│                        └──────────────────┘                                 │
+│                                                                             │
+│  ⏱️ BENCHMARKS (graphma-benchmarks)                                          │
+│  ┌──────────────────────────────────────────────────────────────┐           │
+│  │ • GraphIngestionOperator  • StreamingBenchmarks              │           │
+│  └──────────────────────────────────────────────────────────────┘           │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### GraphMa-Specific Operators
+
+| Category | Operators | Description |
+|----------|-----------|-------------|
+| **Centralities** | PageRank, Betweenness, Closeness, Degree, Eigenvector, Katz, ClusteringCoefficient | Node importance metrics |
+| **Clustering** | ConnectedComponent, KCores, LabelPropagation | Community detection |
+| **Metrics** | Diameter, Radius, GraphCenter, GraphPeriphery | Global graph properties |
+| **Transform** | MtxToUndirectedGraph, GraphToSimpleGraph | Graph format conversion |
+| **Partitioning** | BipartitePartitioning | Graph decomposition |
+| **Sinks** | Debug | Pipeline debugging |
+
+## Magma Operator Catalogue
 
 Magma supplies the pipeline abstraction plus a rich operator set grouped as follows. Detailed documentation lives under `magma-core/src/java/magma/compute`.
 

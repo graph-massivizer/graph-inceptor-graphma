@@ -89,12 +89,12 @@ public class GraphMaStreamingIngestionBenchmark {
         while (!Thread.currentThread().isInterrupted()) {
             try {
                 EdgeBatch batch = buffer.take();
-
+                
                 // Process the batch through the "pipeline" - in production this would be
                 // a full GraphMa Pipeline with stages like:
                 // DataSource.of(...) + Filter + Map + GraphSink
                 processBatchThroughPipeline(batch, graph);
-
+                
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;

@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Example JMH benchmark for GraphMa.
- *
+ * 
  * Run with: ./gradlew :graphma-benchmarks:jmh
  */
 @BenchmarkMode(Mode.AverageTime)
